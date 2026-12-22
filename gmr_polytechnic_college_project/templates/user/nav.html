@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GMR POLYTECHNIC COLLEGE</title>
+{% block static %}
+
+    <link rel="stylesheet" href="{% static 'css\User\nav.css' %}">
+   {% endblock %} 
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav>
+
+        <h2>GMR POLYTECHNIC COLLEGE</h2>
+
+        <!-- Hamburger Button -->
+
+        <button class="menu-btn"
+                id="menuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <!-- Navigation Links -->
+
+        <ul id="navLinks">
+
+            <li><a href="#">Home</a></li>
+
+            <li><a href="#">About</a></li>
+
+            <li><a href="#">Services</a></li>
+
+            <li><a href="#">Contact</a></li>
+
+            <li><a href="#">Login</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Main Content -->
+
+    
+
+        
+
+    
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function() {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen =
+                navLinks.classList.contains("active");
+
+            menuBtn.innerHTML = isOpen ? "✕" : "☰";
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+            menuBtn.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
+
+    </script>
+{% block body %}
+{% endblock %}
+</body>
+</html>
